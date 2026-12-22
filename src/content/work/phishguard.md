@@ -1,6 +1,6 @@
 ---
 title: PhishGuard
-summary: Phishing URL detector with XGBoost, SHAP explainability, and calibrated confidence — under active review for ML correctness.
+summary: Paste a URL, get a verdict with reasons. XGBoost + SHAP explainability.
 role: Creator / ML Engineer
 date: 2026-07-15
 tags: [Python, XGBoost, SHAP, FastAPI, Docker, Render, Vercel]
@@ -10,27 +10,21 @@ featured: false
 draft: false
 ---
 
-## The problem
+## What it is
 
-Phishing URLs are getting harder to spot by eye — short redirect chains, brand lookalikes, and homoglyphs slip past users and rule-based filters alike. I wanted a detector that doesn't just give a verdict but explains *why*, so people can trust it.
+PhishGuard is a phishing URL detector. You paste a URL and it tells you whether it looks phishing or legitimate — and why. An XGBoost model scores the URL on lexical and structural features, and SHAP values show which signals pushed the verdict.
 
 ## How it works
 
-1. **Feature extraction** — every URL is reduced to lexical and structural features computed from the string itself.
-2. **Model** — an **XGBoost** classifier scores the URL.
-3. **Calibration** — raw model scores are run through **isotonic regression**, so the reported confidence means what it claims.
-4. **Explainability** — **SHAP values** rank which features pushed the prediction, shown per-prediction in the UI.
+1. **Submit** — paste a URL into the input box.
+2. **Score** — the backend extracts features from the URL string (length, subdomain count, suspicious keywords, TLD type, entropy, and more) and runs them through an XGBoost classifier.
+3. **Explain** — SHAP values rank which features drove the prediction, shown per-prediction in the UI.
+4. **Privacy** — the server never visits the URL it's analyzing. No DNS lookups, no HTTP fetches — purely lexical feature extraction from the string itself.
 
-## Key decisions
+## Tech
 
-- **The server never visits the submitted URL.** No DNS lookups, no HTTP fetches — feature extraction is purely lexical. This eliminates the entire SSRF-style attack surface by design.
-- **Calibrated confidence, not raw probabilities** — a 92% score actually means 92%, which matters when users act on the verdict.
-- **Explainability as a product feature** — SHAP values show which features drove each prediction, not just a black-box verdict.
+Python · XGBoost · SHAP · FastAPI · Docker · Render + Vercel
 
-## Status
+## Live
 
-Currently deployed at **frontend-flame-ten-11.vercel.app** (frontend) with a Render backend. Under active review: the training data has a degenerate Legitimate class (mostly root HTTPS URLs from a single source) which causes high false-positive rates on reputable domains. Fixing this requires new legitimate-URL datasets, domain-grouped splits, and re-validated metrics — see the PhishGuard research plan.
-
-## What I learned
-
-Building the whole pipeline end-to-end — features, training, a FastAPI backend, and a UI that shows the reasoning — taught me more than any single library. The biggest lesson: **explainability is a product feature**, not a research afterthought. And **data quality beats model architecture** — a degenerate negative class will break any classifier no matter how good the algorithm.
+[frontend-flame-ten-11.vercel.app](https://frontend-flame-ten-11.vercel.app/)

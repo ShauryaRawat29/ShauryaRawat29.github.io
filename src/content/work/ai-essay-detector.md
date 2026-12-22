@@ -9,29 +9,25 @@ featured: true
 draft: false
 ---
 
-## The problem
+## What it is
 
-Built for **Project 2 of the 2026 i12 HR Drive Hackathon**. The core stance: an AI-writing detector that gives a binary "AI or not" verdict is both dishonest and useless. This one measures *machine-like signals* and shows the evidence per sentence — with the limitations stated openly.
+Instead of a binary "AI or not" guess, the AI Essay Detector measures sentence-level statistical signals — perplexity, entropy, token probabilities — and compares them against human baselines. Every sentence gets an evidence level: high, medium, low, or uncertain.
 
 ## How it works
 
-1. **Sentence splitting** — the essay is split into sentences.
-2. **Feature extraction (40 features)** — stylometric, syntax, and language-model signals per sentence. GPT-2 Medium is used **only as an instrument** to produce measurable signals: perplexity, entropy, token probability, rank.
-3. **Baselines** — each feature is scored as a **z-score against human baselines** built from a 6K-essay human corpus, bucketed by essay length.
-4. **Evidence, not verdicts** — every sentence gets an evidence level: **high** (≥2σ from baseline), **medium** (≥1σ), **low**, or **uncertain** (no comparable baseline). The UI shows the actual values vs. baselines for the top deviating signals.
+1. **Split** — the essay is split into sentences.
+2. **Extract** — 40 features per sentence: stylometric, syntax, and language-model signals. GPT-2 Medium is used only as a measurement instrument to produce measurable signals (perplexity, entropy, token probability, rank).
+3. **Baseline** — each feature is scored as a z-score against human baselines built from a 6K-essay human corpus, bucketed by essay length.
+4. **Evidence** — every sentence gets an evidence level based on how far it deviates from baseline. The UI shows the actual values vs. baselines for the top deviating signals.
 
-## Key decisions
+## Why I built it
 
-- **The LM never judges authorship.** GPT-2 is a measurement instrument; the assessment is made by our own feature extraction + baselines. No opaque "AI probability".
-- **No data leakage.** Dataset splits happen at document level, never sentence level, so baselines are honest.
-- **Documented provenance.** Dataset sources (VIORRA, LEAF, Ghostbuster-human), feature/model/baseline versions, and prompts are all recorded — reproducibility is part of the product.
-- **Limitations are shipped as a feature.** ESL, heavily edited, short, or second-language essays can produce unusual signals for reasons unrelated to AI writing — that's stated in the UI, not buried.
+Built for the 2026 i12 HR Drive Hackathon. The core stance: an AI-writing detector that gives a binary "AI or not" verdict is both dishonest and useless. This one measures machine-like signals and shows the evidence per sentence — with limitations stated openly.
+
+## Tech
+
+Python · FastAPI · Next.js · statistical NLP · ruff · mypy
 
 ## Results
 
-- Full pipeline live end-to-end: feature extraction, human baselines, `/api/v1/analyze`, and an evidence-first frontend.
-- **200+ tests**, ruff + mypy clean; every flag is backed by a shown signal.
-
-## What I learned
-
-The most valuable discipline was **defining what the tool must not claim**. Constraining the LM to instrumentation-only forced the design to be auditable — and "honest uncertainty" turned out to be the most defensible product position in the whole hackathon.
+200+ tests, ruff + mypy clean. Every flag is backed by a shown signal.
