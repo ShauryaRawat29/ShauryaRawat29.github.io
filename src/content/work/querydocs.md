@@ -1,10 +1,11 @@
 ---
 title: QueryDocs
 summary: Zero-cost RAG document Q&A — upload PDF/TXT/MD/DOCX and ask grounded questions with source citations.
-role: Creator / ML Engineer
-date: 2025-12-15
-tags: [Python, FastAPI, FAISS, sentence-transformers, Next.js, GitHub Actions]
+role: Creator / AI Engineer
+date: 2026-08-01
+tags: [Python, FastAPI, FAISS, sentence-transformers, Next.js]
 repo: https://github.com/ShauryaRawat29/querydocs
+url: https://querydocs-rho.vercel.app/
 featured: true
 draft: false
 ---
@@ -15,20 +16,20 @@ draft: false
 
 ## How it works
 
-1. **Ingest** — upload a PDF/TXT/MD/DOCX; the backend chunks the document, embeds each chunk with **all-MiniLM-L6-v2**, and writes them to a **persisted FAISS index**.
+1. **Ingest** — upload a PDF/TXT/MD/DOCX; the backend chunks the document, embeds each chunk with **all-MiniLM-L6-v2**, and stores them in an in-memory FAISS index.
 2. **Query** — your question is embedded and matched against the index for semantic retrieval.
-3. **Answer** — with no LLM key, the top-matching passages are returned directly (**extractive mode**). With an optional Groq/OpenAI key, the LLM synthesizes a natural-language answer — but is prompted to answer *only* from the retrieved context, so every answer cites the chunks it used.
+3. **Answer** — with no LLM key, the top-matching passages are returned directly (**extractive mode**). Every answer cites the chunks it used, so users can verify instead of trust.
 
 ## Key decisions
 
-- **Zero-cost by design.** The default path needs no paid API and no keys — it's fully functional on the free tier, which is why it's deployable to Render + Vercel with a $0 bill.
-- **Grounded answers, not parroted text.** Synthesis is context-constrained and citations are part of the response contract, so users can verify instead of trust.
-- **Stateless and deployable.** The backend is a single FastAPI app with three endpoints (`/api/health`, `/api/ingest`, `/api/query`), and the Next.js frontend proxies the API cleanly.
+- **Zero-cost by design.** The default path needs no paid API and no keys — fully functional on Render's free tier + Vercel, $0 bill.
+- **Grounded answers, not parroted text.** Answers are extractive passages from your document with citations, not LLM-generated prose. Optional Groq/OpenAI key enables synthesized answers — but context-constrained to retrieved chunks only.
+- **Stateless and deployable.** The backend is a single FastAPI app with three endpoints (`/api/health`, `/api/ingest`, `/api/query`), Dockerized for CPU-only torch (no CUDA dependency).
 - **Privacy-friendly.** Documents are never sent to a third party unless you explicitly add an LLM key.
 
 ## Results
 
-The full ingest → query flow is smoke-tested end-to-end (upload, index, ask, get cited answer), the backend runs on the free tier, and the whole thing is ready to deploy with `render.yaml`.
+The full ingest → query flow is smoke-tested end-to-end (upload, index, ask, get cited answer), 6 unit tests pass, frontend builds cleanly, and the live deployment is at **querydocs-rho.vercel.app** backed by **querydocs-api.onrender.com**.
 
 ## What I learned
 
