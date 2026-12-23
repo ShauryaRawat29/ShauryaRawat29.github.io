@@ -2,6 +2,8 @@
 
 # Shaurya Rawat — Portfolio
 
+**Stage:** Maintain
+
 **AI/ML Engineering — Applied ML, RAG & Security Tooling**
 
 [Live Site](https://shauryarawat29.github.io) · [GitHub](https://github.com/ShauryaRawat29) · [LinkedIn](https://linkedin.com/in/shaurya-rawat-8751922b5) · [Email](mailto:shauryarawat29@gmail.com)
@@ -25,7 +27,7 @@ B.Tech CSE (IoT) student at Amity University (2023–2027). AI Engineering Inter
 | Project | Description | Stack | Links |
 |---------|-------------|-------|-------|
 | **PhishGuard** | AI-powered phishing URL detection with XGBoost, SHAP explanations, calibrated confidence. 468K URLs, 0.9973 F1, <1% adversarial evasion. | Python, XGBoost, SHAP, FastAPI, Docker, GitHub Actions, Render, Vercel | [Live](https://frontend-flame-ten-11.vercel.app/) · [Repo](https://github.com/ShauryaRawat29/phishguard-showcase) |
-| **QueryDocs** | Zero-cost RAG document Q&A — upload PDF/TXT/MD/DOCX, get grounded answers with source citations. Extractive mode works with zero API keys. | Python, FastAPI, FAISS, sentence-transformers, Next.js, GitHub Actions | [Repo](https://github.com/ShauryaRawat29/querydocs) |
+| **QueryDocs** | Zero-cost RAG document Q&A — upload PDF/TXT/MD/DOCX, get grounded answers with source citations. Extractive mode works with zero API keys. | Python, FastAPI, FAISS, sentence-transformers, Next.js | [Repo](https://github.com/ShauryaRawat29/querydocs) |
 | **AI Essay Detector** | Evidence-based AI-writing analysis — sentence-level statistical signals (perplexity, entropy) z-scored against 6K-essay human baselines. No binary verdicts. | Python, FastAPI, Next.js, statistical NLP, ruff, mypy | [Repo](https://github.com/ShauryaRawat29/ai-essay-detector) |
 | **Infrastructure & Security Engineering** | Multi-node Proxmox VE cluster (15+ VMs) with VLANs, Traefik, Loki/Prometheus/Grafana, hardening (fail2ban/nftables/auditd), vuln management (OpenVAS/Trivy/Sigma), AD security lab (Kerberos/BloodHound/MITRE ATT&CK). | Proxmox VE, Ubuntu, Docker, Linux, Networking, Prometheus, Grafana, Loki, Traefik, OpenVAS, Trivy, Sigma, Lynis, BloodHound | [Details](/work/homelab) |
 
@@ -83,7 +85,6 @@ Open `http://localhost:4321`.
 │   └── resume/
 │       └── Shaurya-Rawat-Resume.docx
 ├── src/
-│   ├── assets/
 │   ├── components/           # BaseHead, Button, Footer, Header, SectionHeading, ThemeToggle, WorkRow
 │   ├── content/
 │   │   └── work/*.md         # one file per project
@@ -106,7 +107,7 @@ Open `http://localhost:4321`.
 
 ## Customizing
 
-**Your info.** Edit `src/site.config.ts` — name, tagline, email, phone, location, social links.
+**Your info.** Edit `src/site.config.ts` — name, tagline, email, social links.
 
 **Colors.** Edit CSS custom properties in `src/styles/global.css` (`--paper`, `--ink`, `--ink-soft`, `--signal`, `--line`).
 

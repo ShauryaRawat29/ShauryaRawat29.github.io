@@ -8,16 +8,15 @@ import BaseHead from '@/components/BaseHead.astro';
 interface Props {
   title: string;
   description?: string;
-  image?: string;
 }
 
-const { title, description = SITE.description, image = '/og-image.png' } = Astro.props;
+const { title, description = SITE.description } = Astro.props;
 ---
 
 <!doctype html>
 <html lang={SITE.locale}>
   <head>
-    <BaseHead title={title} description={description} image={image} />
+    <BaseHead title={title} description={description} />
   </head>
   <body id="top" class="bg-paper text-ink">
     <Header />

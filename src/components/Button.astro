@@ -1,11 +1,10 @@
 ---
 interface Props {
-  href?: string;
+  href: string;
   variant?: 'solid' | 'ghost';
-  class?: string;
 }
 
-const { href, variant = 'solid', class: className } = Astro.props;
+const { href, variant = 'solid' } = Astro.props;
 
 const base =
   'inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors';
@@ -14,10 +13,9 @@ const variants = {
   ghost: 'border border-line text-ink hover:border-signal hover:text-signal',
 };
 
-const classes = [base, variants[variant], className].filter(Boolean).join(' ');
-const Tag = href ? 'a' : 'button';
+const classes = [base, variants[variant]].join(' ');
 ---
 
-<Tag class={classes} href={href}>
+<a class={classes} href={href}>
   <slot />
-</Tag>
+</a>

@@ -4,17 +4,8 @@
   "version": "1.0.0",
   "private": true,
   "description": "Portfolio of Shaurya Rawat — applied ML, data and AI engineering work.",
-  "keywords": [
-    "astro",
-    "astro-theme",
-    "astro-template",
-    "portfolio",
-    "tailwindcss",
-    "typescript",
-    "starter"
-  ],
   "license": "MIT",
-  "author": "Bracozs",
+  "author": "Shaurya Rawat",
   "repository": {
     "type": "git",
     "url": "https://github.com/ShauryaRawat29/ShauryaRawat29.github.io"
@@ -25,7 +16,6 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "start": "astro dev",
     "build": "astro check && astro build",
     "preview": "astro preview",
     "astro": "astro",

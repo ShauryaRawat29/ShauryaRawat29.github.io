@@ -3,8 +3,7 @@ import { defineConfig, fontProviders } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-// Replace with your production URL after deploying to Vercel / Netlify.
-// It powers the sitemap and the canonical / Open Graph URLs in BaseLayout.
+// It powers the sitemap and the canonical / Open Graph URLs in BaseHead.
 const SITE_URL = 'https://shauryarawat29.github.io';
 
 export default defineConfig({
